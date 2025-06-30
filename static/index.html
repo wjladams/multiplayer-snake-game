@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Snake/Tron Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Multiplayer Snake/Tron</h1>
+            <p>Create or join a game to start playing!</p>
+        </header>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="menu-section">
+            <div class="menu-buttons">
+                <button id="create-game-btn" class="btn btn-primary">Create New Game</button>
+                <button id="join-game-btn" class="btn btn-secondary">Join Game</button>
+            </div>
+        </div>
+
+        <!-- Create Game Form -->
+        <div id="create-game-form" class="form-section hidden">
+            <h2>Create New Game</h2>
+            <form id="create-form">
+                <div class="form-group">
+                    <label for="host-name">Your Name:</label>
+                    <input type="text" id="host-name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="field-type">Field Type:</label>
+                    <select id="field-type">
+                        <option value="square">Square</option>
+                        <option value="rectangle">Rectangle</option>
+                        <option value="maze">Maze</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Create Game</button>
+                    <button type="button" class="btn btn-secondary" onclick="showMainMenu()">Back</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Join Game Form -->
+        <div id="join-game-form" class="form-section hidden">
+            <h2>Join Game</h2>
+            <form id="join-form">
+                <div class="form-group">
+                    <label for="guest-name">Your Name:</label>
+                    <input type="text" id="guest-name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="game-code">Game Code:</label>
+                    <input type="text" id="game-code" required placeholder="Enter 6-digit code" maxlength="6">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Join Game</button>
+                    <button type="button" class="btn btn-secondary" onclick="showMainMenu()">Back</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Game Lobby -->
+        <div id="game-lobby" class="lobby-section hidden">
+            <h2>Game Lobby</h2>
+            <div class="game-info">
+                <p><strong>Game Code:</strong> <span id="lobby-game-code"></span></p>
+                <p><strong>Status:</strong> <span id="lobby-status">Waiting for players...</span></p>
+            </div>
+            <div class="share-section">
+                <p>Share this link with your friend:</p>
+                <div class="share-link">
+                    <input type="text" id="share-url" readonly>
+                    <button id="copy-link-btn" class="btn btn-small">Copy</button>
+                </div>
+            </div>
+            <div class="players-list">
+                <h3>Players:</h3>
+                <ul id="players-list"></ul>
+            </div>
+            <div id="countdown" class="countdown hidden">
+                <h3>Game starting in:</h3>
+                <div id="countdown-number">5</div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <div id="game-section" class="game-section hidden">
+            <div class="game-header">
+                <h2>Game in Progress</h2>
+                <div class="game-stats">
+                    <span id="player1-score">Player 1: 0</span>
+                    <span id="player2-score">Player 2: 0</span>
+                </div>
+            </div>
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+            <div class="game-controls">
+                <p>Use Arrow Keys or WASD to move</p>
+                <button id="pause-btn" class="btn btn-secondary">Pause</button>
+            </div>
+        </div>
+
+        <!-- Game Over -->
+        <div id="game-over" class="game-over hidden">
+            <h2>Game Over!</h2>
+            <div id="winner-announcement"></div>
+            <div class="game-over-buttons">
+                <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                <button id="new-game-btn" class="btn btn-secondary" onclick="showMainMenu()">New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html> 
